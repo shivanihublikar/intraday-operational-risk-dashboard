@@ -20,6 +20,21 @@ To build an intraday monitoring dashboard that helps operations teams:
   - >15 ms: Escalation required / SLA risk
 - **Decision Rule:** Rising failure counts combined with elevated latency indicate increased operational risk
 
+## Data Preparation (SQL)
+
+All data validation, cleaning, and business logic were implemented in MySQL prior to visualization.
+
+Key steps included:
+- Row count and transaction ID validation
+- Null checks across critical operational fields
+- Timestamp standardization for intraday analysis
+- Latency bucketing (Normal / High / Extreme)
+- SLA risk flagging based on transaction failures and latency thresholds
+
+A clean analytical dataset was created to ensure Power BI focuses only on reporting and decision support.
+
+➡️ Full SQL logic: `/sql/banking_dataset_sql_cleaning.sql`
+
 ## Tools Used
 - SQL (data cleaning, KPI logic)
 - Power BI (dashboarding and visualization)
@@ -29,3 +44,13 @@ Synthetic banking transaction dataset containing transaction status, processing 
 
 ## Outcome
 The dashboard shifts focus from passive reporting to **action-oriented monitoring**, helping teams determine *when operational intervention is required during the day*.
+
+## How to Interpret the Dashboard
+
+- **Average Latency ≤ 10 ms**: System operating normally  
+- **Average Latency 11–15 ms**: Elevated operational risk, requires attention  
+- **Average Latency > 15 ms**: Critical condition, potential SLA breach  
+
+The dashboard is designed to answer one core operational question:
+
+**“At what point during the business day should a manager intervene?”**
